@@ -7244,8 +7244,18 @@ Request sent from Abdullah Shahzad (HMAS) — Professional Website Creator.`;
                     });
 
                     const result = await response.json();
-                    if (!response.ok || result.success !== "true") {
-                        throw new Error(result.message || "Email service rejected the request.");
+
+                    // FormSubmit may return success as either a boolean or a string.
+                    const emailAccepted =
+                        result.success === true ||
+                        result.success === "true";
+
+                    if (!response.ok || !emailAccepted) {
+                        throw new Error(
+                            result.message ||
+                            result.error ||
+                            "Email service rejected the request."
+                        );
                     }
 
                     status.classList.remove("error");
